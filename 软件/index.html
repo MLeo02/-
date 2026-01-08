@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跑酷小游戏 - 闯关模式</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>跑酷小游戏 - 闯关模式</h1>
+            <div class="score-board">
+                <span>当前关卡: <span id="current-level">1</span>/<span id="max-level">5</span></span> <!-- 修复最大关卡数 -->
+                <span>得分: <span id="score">0</span></span>
+                <span>最高分: <span id="high-score">0</span></span>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        
+        <div class="game-controls">
+            <button id="startBtn" class="btn">开始游戏</button>
+            <button id="restartBtn" class="btn" style="display:none;">重新开始</button>
+            <button id="nextLevelBtn" class="btn btn-success" style="display:none;">下一关</button>
+            <div class="instructions">
+                <p>按空格键跳跃，避开障碍物！每个关卡都有特定目标。</p>
+            </div>
+        </div>
+        
+        <div id="gameOver" class="game-over" style="display:none;">
+            <h2>游戏结束！</h2>
+            <p>最终得分: <span id="final-score">0</span></p>
+            <p>当前关卡: <span id="final-level">1</span></p>
+        </div>
+        
+        <div id="levelComplete" class="level-complete" style="display:none;">
+            <h2>关卡完成！</h2>
+            <p>关卡: <span id="level-complete-name">新手训练营</span></p>
+            <p>得分: <span id="level-complete-score">0</span></p>
+        </div>
+    </div>
+
+    <script src="player.js"></script>
+    <script src="obstacle.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
